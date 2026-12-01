@@ -13,6 +13,8 @@ const availabilityStyles: Record<Availability, { cls: string; dot: string }> = {
   available: { cls: 'bg-ok-50 text-ok-700 ring-ok-700/20', dot: 'bg-ok-700' },
   out_of_stock: { cls: 'bg-stop-50 text-stop-700 ring-stop-700/20', dot: 'bg-stop-700' },
   contact_to_confirm: { cls: 'bg-ask-50 text-ask-700 ring-ask-700/25', dot: 'bg-ask-700' },
+  on_order: { cls: 'bg-blue-50 text-blue-700 ring-blue-700/20', dot: 'bg-blue-500' },
+  discontinued: { cls: 'bg-stone-100 text-stone-600 ring-stone-500/20', dot: 'bg-stone-400' },
 };
 
 /** Availability always comes from the database row — never hardcoded. */

@@ -3,13 +3,15 @@ import type { PartType } from './part-types';
 import type { SupplyPrices } from './pricing';
 import type { PriceView } from './pricing';
 
-export type Availability = 'available' | 'out_of_stock' | 'contact_to_confirm';
+export type Availability = 'available' | 'out_of_stock' | 'contact_to_confirm' | 'on_order' | 'discontinued';
 export type ProductStatus = 'draft' | 'published' | 'hidden' | 'archived';
 
-export const AVAILABILITY_OPTIONS: { value: Availability; label: string }[] = [
-  { value: 'available', label: 'Available' },
-  { value: 'out_of_stock', label: 'Out of Stock' },
-  { value: 'contact_to_confirm', label: 'Contact to Confirm' },
+export const AVAILABILITY_OPTIONS: { value: Availability; label: string; hint?: string }[] = [
+  { value: 'available', label: 'Available', hint: 'In stock and ready to sell' },
+  { value: 'out_of_stock', label: 'Out of Stock', hint: 'Temporarily unavailable' },
+  { value: 'on_order', label: 'On Order', hint: 'Stock expected — customer can inquire' },
+  { value: 'discontinued', label: 'Discontinued', hint: 'No longer stocked or supplied' },
+  { value: 'contact_to_confirm', label: 'Contact to Confirm', hint: 'Call or WhatsApp to check availability' },
 ];
 
 export const STATUS_OPTIONS: { value: ProductStatus; label: string; hint: string }[] = [
@@ -24,7 +26,13 @@ export function availabilityLabel(a: Availability): string {
 }
 
 export function isAvailability(v: unknown): v is Availability {
-  return v === 'available' || v === 'out_of_stock' || v === 'contact_to_confirm';
+  return (
+    v === 'available' ||
+    v === 'out_of_stock' ||
+    v === 'contact_to_confirm' ||
+    v === 'on_order' ||
+    v === 'discontinued'
+  );
 }
 
 export type MotorcycleModel = {
